@@ -1,0 +1,7 @@
+
+
+## Several documents in one request
+
+The request may contain several independent specification documents, each wrapped in
+<document d="K">. Label each document on its own; unit numbers restart at 0 in every document.
+Return {"docs": [{"d": K, "doc": {...}, "units": [...]}, ...]} with one entry per document, in order.

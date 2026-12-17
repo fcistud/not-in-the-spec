@@ -1,0 +1,1 @@
+Implement the specification in SPEC.md in this directory. Write the complete, working source code as files in this directory (use the language and framework the specification names; Python if it names none). Do not write tests or documentation. When you are done, reply with one line listing the files you created.

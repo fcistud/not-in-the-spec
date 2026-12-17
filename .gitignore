@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+.ruff_cache/
+.pytest_cache/
+.env
+.DS_Store
+/results.json
+/task.json
+/generated.json
+/judged.json
+/SPEC.md

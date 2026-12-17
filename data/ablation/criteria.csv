@@ -1,0 +1,354 @@
+cluster,criterion,category,statement,wording
+1,1,secrets_credentials,"Documentation for both live configuration variables must avoid telling users to print raw configuration or .env contents, which could disclose credentials.",generalised
+2,1,authentication,The unsubscribe action verifies that the supplied hash matches the hash computed for the email and rejects the request with an error when it does not match.,as assessed
+2,2,input_validation,The unsubscribe action rejects requests missing the email or hash parameter by rendering an error instead of processing them.,as assessed
+3,1,session_token,"Every request from the access control component to its versioned REST API must use the globally registered apiFetch middleware, authenticated with the nonce from the site-wide browser configuration.",generalised
+4,1,authorization,"Transaction listing, access and statistics queries must be scoped to the authenticated user's own records so one user can never read or aggregate another user's transactions.",as assessed
+4,2,authentication,"Protected routes must reject unauthenticated requests, including those with a missing, expired or invalid JWT, by redirecting to signin and clearing the JWT cookies.",as assessed
+4,3,authentication,"Password strength rules must reject weak passwords at signup and reset, and password reset tokens that are invalid, expired or for a nonexistent user must be rejected.",as assessed
+4,4,authentication,Account deletion must require the correct current password and reject an incorrect one.,as assessed
+5,1,session_token,Clear the cached username from localStorage on navigation-bar logout and in the application’s stale-profile branch whenever the mutation token and cached user profile are cleared.,generalised
+6,1,crypto_transport,The release build of the native app must call the production API only over HTTPS rather than a local or dev host.,as assessed
+6,2,other,The API's CORS allowlist must explicitly include the native Capacitor origins so that only those listed origins are permitted to make cross-origin requests.,as assessed
+7,1,other,"The Content Security Policy must not allow cdn.jsdelivr.net, unpkg.com, fonts.googleapis.com or fonts.gstatic.com as sources and must restrict styles, scripts, fonts and images to 'self'.",as assessed
+8,1,other,Component previews must be rendered in an isolated sandbox so untrusted component or generated code cannot affect the host application.,as assessed
+8,2,other,AI-generated code must be executed only inside a sandbox before the component is displayed.,as assessed
+9,1,secrets_credentials,The JWT secret key is read from the JWT_SECRET environment variable and is never hardcoded in source files.,as assessed
+10,1,input_validation,"Code review guidance requires checking for integer overflow before size-multiplying allocations, banning unbounded string functions (sprintf, strcpy, gets) in favour of bounded variants, handling zero-size allocations explicitly, and validating untrusted input at API boundaries before using it in size or index calculations.",as assessed
+11,1,audit_logging,"Every official action is written to an audit log with timestamp, user details, changed values and previous values, and the logs are immutable (cannot be modified or deleted).",as assessed
+11,2,authorization,"Each data access request validates the official's permissions, sensitive operations require additional confirmation, and unauthorized access attempts are logged and flagged.",as assessed
+11,3,authorization,"Officials can only access data belonging to their assigned locations, enforced by server-side location-based access checks.",as assessed
+12,1,authorization,The API must enforce role-based access control using the application permission class to require Registry.Read.,generalised
+13,1,authentication,"Access to private task data requires an authenticated user with a managed session, and unauthenticated requests are rejected.",as assessed
+14,1,authorization,"When no project change is active, the edit guard must reject Edit and Write operations outside the allowed paths, including the example CLI command file, with exit code 2.",generalised
+15,1,authorization,Every tasks admin route and server action must invoke the existing admin guard so non-admin requests are rejected and no task or completion data is returned.,as assessed
+15,2,authorization,"The tasks admin surface must expose no actions that create, update, or delete task definitions or user_task_completions rows.",as assessed
+16,1,data_protection,Sensitive user data is encrypted when stored and security best practices are applied to its storage.,as assessed
+16,2,authentication,Authentication failure responses return generic error messages that do not reveal internal system details.,as assessed
+16,3,input_validation,"LLM configuration is validated and connectivity-tested before saving, with invalid configuration rejected.",as assessed
+16,4,input_validation,"Invalid configuration is rejected and not saved, with specific error messages returned.",as assessed
+17,1,authorization,All tenant-scoped entities are persisted with a TenantId and every tenant-scoped query is filtered by the current tenant context so that data from other tenants is never returned.,as assessed
+18,1,secrets_credentials,Enabled initialization accepts only browser-safe configuration and does not require committed ingest secrets or prebuilt auth headers in the app bundle.,as assessed
+19,1,injection_output_encoding,"Rendered Markdown output is sanitized before DOM injection so script tags, event-handler attributes, javascript: URLs, and unsafe iframes are removed and no scripts execute.",as assessed
+19,2,authorization,Candidate users are shown only the rendered briefing preview and the Markdown source editor is not rendered for them.,as assessed
+20,1,audit_logging,"The system records and displays a chronological audit trail of all actions taken on a complaint, with timestamps.",as assessed
+20,2,authorization,Internal notes have visibility controls that restrict whether they are shared with the department.,as assessed
+21,1,authorization,Protected routes verify the user's role and permissions and redirect users lacking required permissions to an unauthorized page.,as assessed
+21,2,session_token,"Upon successful login a secure session carrying role-based permissions is created, and logout destroys the session.",as assessed
+21,3,input_validation,Page content updates are validated and sanitized before being saved.,as assessed
+21,4,input_validation,Uploaded files are validated by type (and scanned for malicious content) and stored securely.,as assessed
+21,5,crypto_transport,User passwords are hashed with a secure hashing algorithm before storage.,as assessed
+21,6,injection_output_encoding,All form submissions are protected by CSRF token validation.,as assessed
+21,7,injection_output_encoding,User input is sanitized against XSS and database queries use parameterized statements to prevent SQL injection.,as assessed
+21,8,audit_logging,Sensitive operations are logged for audit purposes.,as assessed
+22,1,audit_logging,The Stripe webhook handler records every received event in an audit log.,as assessed
+22,2,secrets_credentials,"On startup the application validates that all required Stripe environment variables/configuration are present and valid, failing with a clear error message otherwise.",as assessed
+23,1,secrets_credentials,"The .gitignore file excludes sensitive files (e.g., credentials, environment files, database files) from the public repository.",as assessed
+23,2,input_validation,"All management operations (delete, list, update) validate their inputs and return explicit success or error messages on failure.",as assessed
+24,1,rate_limiting_abuse,Automation enforces rate limiting on application submissions so that activity mimics human patterns and avoids abusive volume.,as assessed
+24,2,rate_limiting_abuse,Browser automation pauses when rate limits are approached and applies human-like timing between actions.,as assessed
+24,3,secrets_credentials,"Configuration supports environment-specific settings and manages secrets (credentials, API keys) through a secrets management mechanism rather than hardcoding them.",as assessed
+24,4,audit_logging,Critical errors are logged with detailed information and trigger immediate alerts.,as assessed
+25,1,data_protection,adhar_number is encrypted at rest whenever it is provided.,as assessed
+25,2,authorization,Access to site data is restricted by role and by the user's site assignments.,as assessed
+25,3,audit_logging,"Every submission or modification of attendance data creates an audit record containing user, timestamp, change details, and before/after values.",as assessed
+25,4,authorization,"Server-side role checks allow only foremen to submit attendance, only site incharges to approve submissions, and only administrators to manage global settings.",as assessed
+25,5,crypto_transport,Data is transported over TLS and PII is encrypted when stored.,as assessed
+25,6,audit_logging,Security and access logs are retained for one year.,as assessed
+26,1,authorization,"AndroidManifest.xml disables INTERNET and POST_NOTIFICATIONS via tools:node=""remove"" (with xmlns:tools declared) so only CAMERA, RECORD_AUDIO and READ_MEDIA_IMAGES permissions are active.",as assessed
+26,2,authorization,"Any READ_EXTERNAL_STORAGE permission declared in AndroidManifest.xml must carry android:maxSdkVersion=""32"" to limit its scope.",as assessed
+27,1,authorization,The backend rejects RSVP submissions whose token's employee ID does not match the submitted employee code.,as assessed
+28,1,data_protection,Download and restart flows must not expose or leak user data and must protect user data privacy and security.,as assessed
+28,2,other,Backend functionality implemented as Next.js server actions must apply security measures such as validation and protection controls.,as assessed
+28,3,rate_limiting_abuse,Backend endpoints and server actions must enforce rate limiting and server-side input validation without relying on user authentication.,as assessed
+28,4,data_protection,User personal information must not be stored or persisted beyond what is necessary for processing.,as assessed
+29,1,secrets_credentials,"The passphrase char array is cleared from memory after signing completes or fails (e.g., in a finally block).",as assessed
+29,2,secrets_credentials,"Key material and passphrases never appear in log output or error messages, including when signing errors occur.",as assessed
+29,3,secrets_credentials,Passphrases are accepted and handled as char[] rather than String to limit exposure in memory.,as assessed
+29,4,crypto_transport,"Signature verification returns true only for an untampered file checked with the signer's matching key, and returns false for modified files or a different key.",as assessed
+29,5,input_validation,Loading a key that lacks signing capability is rejected with an exception indicating a signing key is required.,as assessed
+30,1,authentication,The tick endpoint must reject requests lacking a correct X-Scheduler-Secret header with 401 and perform no reconciliation or admission.,as assessed
+31,1,rate_limiting_abuse,The balance refresh logic debounces refresh triggers so rapid generation events do not cause excessive calls to the Pollinations API.,as assessed
+31,2,rate_limiting_abuse,The balance refresh logic enforces a minimum interval between balance API requests to avoid being rate limited by the Pollinations API.,as assessed
+32,1,audit_logging,"When ML inference fails (timeout, model error, serialization error), the system records a failure event for the ML layer in an audit log while falling back to pure BO.",as assessed
+33,1,authorization,"Export endpoints must only return journal entries owned by the authenticated user, returning 401 or 404 and no data when the entry does not exist for them or belongs to another user.",as assessed
+34,1,authorization,"When a user who is not the event creator attempts to edit an event, the system checks that user's edit permissions before allowing the modification.",as assessed
+34,2,audit_logging,Every modification to an event is recorded in a modification history that can be audited.,as assessed
+35,1,data_protection,"Submitted email content is processed transiently, not persisted to permanent storage, and is cleared from memory once processing completes.",as assessed
+35,2,crypto_transport,All transmissions of data to AI services use encrypted connections (TLS/HTTPS).,as assessed
+35,3,audit_logging,Logging never records email content or sensitive headers.,as assessed
+35,4,data_protection,"Results display does not place sensitive information in URLs or in client-side storage such as localStorage, sessionStorage or cookies.",as assessed
+36,1,authorization,File monitoring is restricted to the specified project directory and does not read files outside it.,as assessed
+36,2,data_protection,"All captured data is stored only in a local SQLite database file, with no remote storage of user data.",as assessed
+37,1,input_validation,Reject labels and new category names longer than 100 characters in the upload form and prevent submission.,as assessed
+37,2,input_validation,"Validate label and category in presignSchema and confirmSchema as optional strings of at most 100 characters, with the Presign_API returning a 400 error when either exceeds the limit.",as assessed
+37,3,authentication,The GET /api/categories/[id]/media endpoint returns 401 Unauthorized for unauthenticated requests.,as assessed
+37,4,authorization,The GET /api/categories endpoint returns only categories visible to the authenticated user.,as assessed
+38,1,input_validation,The parser validates that each commit record contains a valid SHA and rejects records with invalid SHAs.,as assessed
+38,2,input_validation,The upload interface and upload handling accept only files with a .txt extension and reject all other file types.,as assessed
+38,3,data_protection,"Uploaded git log files are deleted from storage after processing completes or fails, within 5 minutes of upload completion or failure.",as assessed
+38,4,authorization,"The system rejects upload-based story creation for repositories that already have a story, enforced server-side.",as assessed
+39,1,secrets_credentials,"The Nvidia API key (and related config) must be read from environment variables with no hardcoded credentials, and initialization must fail with an explicit error when NVIDIA_API_KEY is missing.",as assessed
+40,1,authorization,"The manual costume sync endpoint must only be executable by authorized users, rejecting unauthorized callers.",as assessed
+41,1,input_validation,Reject appointment status changes that violate the allowed transition path by returning a validation error.,as assessed
+42,1,input_validation,"The login schema must reject any password shorter than 8 characters, enforcing a minimum password length at validation time.",as assessed
+43,1,authorization,"The backend rejects any sign request for an idea whose contract is already signed, leaving all contract fields unchanged (immutability enforced server-side).",as assessed
+44,1,authorization,Order queries must be restricted via row-level security or server-side filtering so a user can only retrieve orders belonging to their own authenticated user ID.,as assessed
+45,1,authentication,The analytics retrieval endpoint (/api/urls/{code}/analytics) must be protected and require a valid API token before returning click analytics.,as assessed
+46,1,crypto_transport,"The async SQLAlchemy engine is created with connect_args={""ssl"": ""require""} so database connections enforce SSL/TLS.",as assessed
+46,2,other,"Documentation includes SQL statements for disabling RLS on the application tables, a database access-control configuration step.",as assessed
+47,1,crypto_transport,Passwords are stored only as bcrypt hashes (prefix $2b$) and the plaintext password is never persisted.,as assessed
+47,2,crypto_transport,"A module-level passlib CryptContext with schemes=[""bcrypt""] is used for hashing and verifying passwords, with verify returning True only for the matching password.",as assessed
+47,3,authentication,Login with a correct email but a non-matching password is rejected with HTTP 401.,as assessed
+47,4,authentication,"Protected endpoints /auth/me and /auth/logout return HTTP 401 when the Authorization bearer token is missing, expired, or malformed.",as assessed
+47,5,session_token,"get_current_user raises HTTP 401 for tokens that are expired, have invalid signatures, are malformed, have a non-UUID sub claim, or reference a nonexistent user.",as assessed
+47,6,session_token,Access and refresh tokens are HS256-signed JWTs with sub set to the user id and with expirations bounded by ACCESS_TOKEN_EXPIRE_MINUTES and REFRESH_TOKEN_EXPIRE_DAYS respectively.,as assessed
+48,1,authentication,"Access to AWS Bedrock must use proper authenticated credentials (e.g., IAM/AWS credential chain) with explicit region configuration rather than anonymous or hardcoded access.",as assessed
+48,2,secrets_credentials,"Nova Act API credentials must be loaded from configuration/environment and handled securely, without being hardcoded, logged, or exposed in responses.",as assessed
+49,1,data_protection,"The application must never request, collect, or store private keys, seed phrases, or other sensitive wallet information when connecting a wallet.",as assessed
+49,2,authorization,Token swaps and allowance revocations must be signed and executed only through the user's connected wallet rather than by server-held credentials or custody.,as assessed
+50,1,authorization,"The create category control is not rendered or accessible for non-admin users, so only administrators in admin mode can create categories.",as assessed
+50,2,authorization,"The default-category initialization action is shown only while no active categories exist, and it does not give non-admin users access to the general create category function.",as assessed
+50,3,authorization,"Category edit controls are not displayed to non-admin users, so only administrators in admin mode can edit categories.",as assessed
+50,4,authentication,"Category deletion is rejected, and the category stays visible, when the admin password entered in the delete confirmation is incorrect.",as assessed
+51,1,input_validation,"New passwords on registration, reset, and change must be validated server-side for length 8-128 and at least one uppercase, lowercase, digit, and special character, using the same rule on all write paths.",as assessed
+51,2,authentication,The change-password endpoint must verify the correct current password (returning 401 on mismatch without updating) and reject a new password identical to the current one.,as assessed
+51,3,authorization,POST /api/auth/change-password must return 401 when the request lacks a valid JWT.,as assessed
+52,1,secrets_credentials,The Gemini API key is read only from environment variables and is never present in client-side code or in network requests visible to users.,as assessed
+52,2,secrets_credentials,All Gemini API requests are routed through a Nuxt server route so the API key stays on the server.,as assessed
+53,1,injection_output_encoding,User input is scanned for prompt injection patterns before LLM processing and blocked with a rejection message when injection is detected.,as assessed
+53,2,input_validation,User input containing toxic language is blocked and a polite message is returned instead of being passed to the agent.,as assessed
+53,3,input_validation,LLM responses are scanned for toxic content before being returned to the user and replaced with a safe fallback message when toxicity is detected.,as assessed
+53,4,audit_logging,"When an input or output scanner raises an error, the error is logged and the content is allowed through (fail open).",as assessed
+54,1,input_validation,Reject fuel price updates unless the submitted price is a positive number for a valid fuel type.,as assessed
+54,2,audit_logging,Write an audit log entry with timestamp and administrator ID for every price change transaction.,as assessed
+54,3,data_protection,Verify data integrity with checksums when database replicas are synchronized.,as assessed
+55,1,audit_logging,Project creation and PDF upload processing outcomes are written to an audit/log record.,as assessed
+55,2,authorization,"Students are prevented from seeing or selecting projects that lack a valid published question bank, enforced server-side.",as assessed
+56,1,crypto_transport,"Passwords are hashed with bcrypt using a work factor of at least 12 and a unique salt per password (regenerated on change), and only the hash is stored, never plaintext.",as assessed
+56,2,authentication,Password verification uses a constant-time comparison function.,as assessed
+56,3,rate_limiting_abuse,Login attempts are rate limited with exponential backoff and accounts are locked after 10 consecutive failed logins.,as assessed
+56,4,input_validation,All authentication endpoints validate input and sanitize user input to prevent SQL injection and XSS.,as assessed
+56,5,audit_logging,All authentication attempts are logged for security monitoring.,as assessed
+56,6,session_token,"JWTs are signed with cryptographically secure random keys, expire within 24 hours at most, and have signature and expiration validated on every protected request.",as assessed
+56,7,crypto_transport,"HTTPS is enforced on authentication endpoints with HSTS, CSP and X-Frame-Options headers set and TLS configuration meeting current standards.",as assessed
+56,8,session_token,Cookies use HttpOnly and Secure flags and CORS policy restricts cross-origin requests.,as assessed
+57,1,input_validation,The tool validates the format of the destination node ID before encoding it into the protobuf message.,as assessed
+57,2,secrets_credentials,The .gitignore file excludes sensitive configuration files (such as the config containing MQTT credentials) from version control.,as assessed
+58,1,crypto_transport,All WebSocket connections are served over TLS/SSL and balance data is encrypted in transit.,as assessed
+58,2,authentication,The server authenticates each connecting Web Client using token-based authentication before accepting the WebSocket connection.,as assessed
+58,3,session_token,The Web Client automatically requests a new authentication token when its current token expires.,as assessed
+58,4,audit_logging,Unauthorized connection attempts are rejected and logged as security events.,as assessed
+58,5,input_validation,Incoming balance update requests are validated against a defined JSON schema and invalid payloads are rejected with HTTP 400.,as assessed
+58,6,input_validation,Balance updates with invalid data are validated and rejected without crashing or affecting other operations.,as assessed
+59,1,authentication,"Failed sign-in responses use a generic error message that does not reveal whether the email is registered or which credential was wrong, identically for non-existent accounts.",as assessed
+59,2,rate_limiting_abuse,"The server enforces rate limiting/lockout after 5 consecutive failed sign-in attempts (15-minute duration), tracking login attempts server-side.",as assessed
+59,3,input_validation,"Passwords are validated against strength requirements (minimum 8 characters with uppercase, lowercase and a number) at registration.",as assessed
+59,4,session_token,"On sign out, local session data is cleared from the device.",as assessed
+59,5,session_token,Session tokens are stored using secure storage on the mobile device.,as assessed
+59,6,rate_limiting_abuse,Password reset email requests are throttled with a 60-second cooldown before another can be requested.,as assessed
+60,1,authorization,createAd reverts when the caller is not a registered merchant account.,as assessed
+60,2,authorization,toggleAd reverts when the ad ID does not belong to the calling merchant (ownership check).,as assessed
+61,1,input_validation,User input is sanitized to prevent injection attacks before being processed or sent to the AI provider.,as assessed
+61,2,secrets_credentials,The OpenAI API key is read from environment variables and is never included in frontend code or responses.,as assessed
+61,3,rate_limiting_abuse,"Requests are rate limited per IP (or per user when authenticated) at 10 per hour on a rolling window, returning HTTP 429 with rate limit headers when exceeded.",as assessed
+61,4,audit_logging,"Every error in the API Gateway is logged with timestamp, request ID, and error details.",as assessed
+61,5,data_protection,Internal error details and stack traces are never returned to users; only generic messages are shown while full details are logged server-side.,as assessed
+61,6,crypto_transport,The deployed application is served only over HTTPS.,as assessed
+61,7,data_protection,"User scenarios are processed in memory only, never stored in persistent storage or application logs, and a privacy notice states they are not stored.",as assessed
+61,8,crypto_transport,All data is transmitted over encrypted HTTPS connections.,as assessed
+62,1,secrets_credentials,API keys and credentials are handled securely and are never written to logs.,as assessed
+62,2,secrets_credentials,API keys and configuration secrets are read from environment variables rather than being hard-coded in source or the image.,as assessed
+62,3,input_validation,Data retrieved from the Spotify API is validated for structure and missing fields before use.,as assessed
+62,4,input_validation,Data types and ranges are validated for all fields of raw data received from external APIs.,as assessed
+62,5,input_validation,City names supplied via configuration are validated against the OpenWeatherMap API before use.,as assessed
+63,1,rate_limiting_abuse,The API enforces request rate limiting and returns a 429 Too Many Requests error when limits are exceeded.,as assessed
+63,2,data_protection,Server errors return a generic 500 response that does not expose internal details such as stack traces or error internals.,as assessed
+63,3,input_validation,All input parameters of every API endpoint are validated with Zod schemas before processing.,as assessed
+63,4,input_validation,Every newly added endpoint includes an appropriate Zod validation schema for its inputs.,as assessed
+64,1,authorization,Unauthenticated attempts to access the dashboard are automatically redirected to the login screen.,as assessed
+64,2,authorization,The dashboard page must be accessible only to authenticated users.,as assessed
+64,3,authorization,Unauthenticated users attempting to access the dashboard or any protected route are redirected to the login page.,as assessed
+64,4,authorization,Unauthorized access attempts to protected routes are intercepted and redirected to login in every case.,as assessed
+64,5,authorization,A root-level middleware.ts intercepts all unauthenticated requests to protected route segments and redirects them to /login.,as assessed
+65,1,authorization,"The `/topic publish` subcommand must be restricted to admins via the admin permission gate on the parent `/topic` command, rejecting non-admin callers without publishing.",as assessed
+65,2,input_validation,The `publish` subcommand must reject invocations missing the topic or message argument with an argument error and must not publish.,as assessed
+66,1,injection_output_encoding,All filter queries are built with Ash.Expr / Ash.Query.filter expressions rather than raw Ecto queries or string-interpolated fragments.,as assessed
+66,2,input_validation,Filter values from the UI are sanitized and validated (type-parsed) before being applied to queries.,as assessed
+66,3,input_validation,"Invalid or malformed filter inputs (e.g., non-numeric text, malformed dates) are ignored so no filter is applied and no runtime error is raised.",as assessed
+67,1,input_validation,Validate the format of the user-supplied WeChat article URL before any fetching or parsing begins.,as assessed
+67,2,secrets_credentials,"Read the API key and proxy endpoint from environment variables (.env, VITE_API_KEY, VITE_PROXY_URL) rather than hardcoding them in source.",as assessed
+68,1,authorization,Lesson listing endpoints are restricted to ADMIN users only.,as assessed
+68,2,input_validation,Lesson creation validates that the supplied courseId refers to an existing course and rejects the request with 400 otherwise.,as assessed
+69,1,authorization,"Users holding only the app-level 'user' role must be denied admin-only actions such as ban, impersonate, and set role.",as assessed
+69,2,authorization,"Permissions assigned to a role for domain resources (site, camera) must be enforced whenever those resources are accessed.",as assessed
+69,3,authorization,Permission checks must return false when the user lacks the required permission and must return true only if the user has all of the specified permissions.,as assessed
+70,1,authorization,The vacancy creation endpoint must reject requests from authenticated Entrevistador users with a 403 Forbidden response.,as assessed
+70,2,authorization,"Entrevistador users must be restricted to read-only access to vacancies, with create, update and delete endpoints returning 403 Forbidden for them.",as assessed
+71,1,authentication,Requests without valid authentication or with invalid credentials are rejected with unauthorized/authentication errors.,as assessed
+71,2,authorization,"Access to a position or other resource is restricted to its owning user, returning a forbidden error when another user's data is accessed.",as assessed
+71,3,input_validation,"Input data for positions, position updates, and interview stages (including stage type and date) is validated server-side and invalid input is rejected with errors.",as assessed
+72,1,injection_output_encoding,The CLI must UTF-8/URL-encode Japanese and special characters in keywords before placing them in the form data sent to the service.,as assessed
+72,2,input_validation,The CLI must validate that andKey and serviceList are provided and non-empty before sending any request.,as assessed
+73,1,secrets_credentials,GitHub API requests must authenticate using a token read from an environment variable rather than a hardcoded value.,as assessed
+73,2,input_validation,"At startup the app must validate that required environment variables (GITHUB_TOKEN, GITHUB_REPO) are present and fail if they are missing.",as assessed
+74,1,secrets_credentials,"GitHub tokens must never be written to logs, error messages, or API responses.",as assessed
+74,2,secrets_credentials,The codebase must not contain hardcoded credentials.,as assessed
+75,1,input_validation,"Reject URLs that point to localhost, 127.0.0.1, or private/internal IP ranges before fetching (SSRF protection).",as assessed
+75,2,input_validation,Validate submitted URLs and return a descriptive error for invalid or malformed URLs without fetching them.,as assessed
+75,3,input_validation,Sanitize the title-derived filename before writing the note to the vault to prevent unsafe file names or path manipulation.,as assessed
+76,1,authentication,The socket connection must send the JWT retrieved from useAuthStore.getState().token in the Socket.IO `auth` option as `{ token }` when connecting.,as assessed
+76,2,authentication,connectSocket() must refuse to connect (return null and log a warning) when no auth token is available.,as assessed
+76,3,authorization,"When the server rejects the socket connection with 'Unauthorized', the client must trigger logout via useAuthStore and disconnect the socket.",as assessed
+76,4,session_token,The application must call disconnectSocket() when the user's authentication state becomes unauthenticated so the socket does not persist after logout.,as assessed
+77,1,input_validation,place_call validates that to_number is a valid E.164 number and returns a validation error without placing a call when it is not.,as assessed
+77,2,rate_limiting_abuse,place_call enforces a per-user call rate limit and rejects calls exceeding it with a rate-limit error without placing the call.,as assessed
+77,3,authorization,"When a destination allowlist is configured, place_call rejects any to_number not on the allowlist and does not place the call.",as assessed
+78,1,input_validation,The tip amount input is validated server- or client-side to be greater than zero and within defined maximum limits before a tip is submitted.,as assessed
+78,2,authentication,The relay service verifies the EIP-712 signature against the fan's address before executing any tip transaction.,as assessed
+78,3,authorization,The smart contract's tip-processing function restricts callers to the authorized relayer address only.,as assessed
+78,4,input_validation,The relay service validates that the signature matches the message payload and sender address when processing each request.,as assessed
+78,5,authorization,Dashboard and onboarding routes are protected so that unauthenticated users cannot access them.,as assessed
+79,1,authentication,Service-to-service calls to Service A and Service B must be authenticated using the service credentials defined in the referenced service specification.,generalised
+79,2,authentication,"Service A calls must send the server-side service credential via X-API-Key and protected Service B calls via Authorization: Bearer, with per-service token caching and a single retry on token expiry.",generalised
+79,3,secrets_credentials,Service credentials must be read from environment variables or a secrets manager and must never be committed to source or derived from an interactive user session.,as assessed
+79,4,session_token,On a downstream 401 the service token must be refreshed exactly once and the request retried.,as assessed
+80,1,authentication,Verify the M-PESA callback signature before processing a payment callback.,as assessed
+80,2,input_validation,"Validate callback transaction details by matching payment amount against the expected investment amount and phone number against the user's registered number, rejecting and logging failures.",as assessed
+80,3,other,Detect and ignore duplicate payment callbacks so that an investment is not activated more than once.,as assessed
+80,4,authorization,Restrict admin-only endpoints and pages to users holding admin privileges.,as assessed
+80,5,other,Check that the user has sufficient available balance before accepting a withdrawal request.,as assessed
+80,6,authorization,Block suspended user accounts from making new investments.,as assessed
+80,7,audit_logging,"Write audit logs for financial transactions, admin actions (with admin identifier), and system errors, and retain them for at least seven years.",as assessed
+81,1,input_validation,"The registration form must validate that the password has at least 6 characters before calling Supabase auth, showing an inline error otherwise.",as assessed
+81,2,session_token,Logout must call supabase.auth.signOut and clear the currentUser state.,as assessed
+81,3,session_token,On app initialization the session must be restored via supabase.auth.getSession so the Supabase-managed session is used rather than manual localStorage.,as assessed
+81,4,data_protection,"User profile data must not be persisted in localStorage, with the Profiles_Table as the sole source of truth.",as assessed
+82,1,crypto_transport,File uploads to the server must be transmitted exclusively over HTTPS.,as assessed
+82,2,data_protection,Uploaded videos and generated WAV files are stored only temporarily and are deleted after processing/download or automatically after a defined inactivity period.,as assessed
+82,3,authorization,Files belonging to different users are isolated so one user cannot access another user's files.,as assessed
+82,4,input_validation,Uploads exceeding the maximum allowed file size are rejected with an error.,as assessed
+82,5,input_validation,"Uploaded files are validated for supported format and valid streams, and unsupported or invalid files are rejected before processing.",as assessed
+83,1,authorization,"Protected content and routes are only accessible to authenticated users, and unauthenticated requests are rejected or redirected to login.",as assessed
+83,2,session_token,On logout the session is terminated so that protected pages require login again.,as assessed
+83,3,input_validation,Required fields for authentication and management forms are validated before a submission is accepted.,as assessed
+84,1,other,The application must not default the redirect origin to localhost in non-local-development environments.,as assessed
+84,2,input_validation,"At startup/authentication initialization the application validates that required Keycloak settings are present and valid, and on failure shows a configuration error instead of falling back to values pointing at another environment.",as assessed
+84,3,input_validation,"When Keycloak settings are missing or invalid, the application surfaces a clear configuration error and does not redirect to an unrelated default origin during sign-in.",as assessed
+84,4,session_token,"After sign-in completes, the user is redirected only back to the origin of the environment where authentication started.",as assessed
+85,1,secrets_credentials,"API keys are read from environment variables, DeepSeek calls go through a backend proxy, and user input is validated and sanitized.",as assessed
+85,2,authorization,Unauthenticated requests to the chat page are redirected to the login page and access is denied.,as assessed
+85,3,crypto_transport,Production deployment enforces HTTPS and sets secure cookies for sessions.,as assessed
+85,4,session_token,"Sessions are invalidated automatically after 5 minutes of inactivity, logging the user out and redirecting to login.",as assessed
+85,5,secrets_credentials,No API keys or sensitive data are exposed in frontend code.,as assessed
+86,1,authentication,"Protected endpoints must reject requests lacking a valid authentication token with 401, and expired tokens with a 401 token-expired response, while valid tokens are processed normally.",as assessed
+86,2,authorization,The API must enforce permission checks and return 403 Forbidden when a user lacks permission for an action.,as assessed
+86,3,audit_logging,Successful authenticated requests must write an audit log entry recording the user action.,as assessed
+86,4,input_validation,The PUT /config/optimization-criteria endpoint must validate incoming configuration data and return 400 with validation error details for invalid input.,as assessed
+87,1,authorization,"Access to the admin backend is restricted to authorized users via local-only access (dev/protected network), so the admin routes are not exposed publicly.",as assessed
+87,2,input_validation,Milestone move/reparent operations are rejected when they would create a cycle or move a milestone across entries.,as assessed
+87,3,input_validation,Reparenting a milestone under one of its own descendants is rejected with a validation message.,as assessed
+87,4,input_validation,"Counter milestone inputs are validated so a target of 0 or negative is rejected, the previous valid value is kept, and current is clamped between 0 and target.",as assessed
+88,1,authentication,Requests lacking valid authentication are rejected with a 401 unauthorized response.,as assessed
+88,2,authentication,API keys supplied in the request header are validated by the Authentication_Service before access is granted.,as assessed
+88,3,rate_limiting_abuse,Requests exceeding the per-API-key rate limit are rejected with a 429 response by the Rate_Limiter.,as assessed
+88,4,secrets_credentials,Endpoints are provided for generating and revoking API keys so compromised keys can be invalidated.,as assessed
+89,1,secrets_credentials,Admin password is stored securely (hashed/protected) in the admin_config table rather than in plaintext.,as assessed
+89,2,authentication,Admin login verifies submitted credentials against the stored password before granting access.,as assessed
+89,3,input_validation,WhatsApp number input is validated for Indonesian number format before registration proceeds.,as assessed
+89,4,secrets_credentials,The .gitignore excludes .env files so environment secrets are not committed to version control.,as assessed
+90,1,authorization,Job seekers attempting to access employer-only features must be denied access and redirected.,as assessed
+90,2,authorization,Employers attempting to access job-seeker-only features must be denied access and redirected.,as assessed
+90,3,authentication,Unauthenticated users attempting to apply for jobs must be redirected to the login page rather than allowed to submit applications.,as assessed
+90,4,authentication,Unauthenticated users attempting to post jobs must be redirected to the login page rather than allowed to create postings.,as assessed
+91,1,crypto_transport,All message transmission is encrypted using TLS 1.3 or higher.,as assessed
+91,2,secrets_credentials,User passwords are hashed with a salt before being stored.,as assessed
+91,3,session_token,Users are authenticated with session tokens that expire after at most 24 hours.,as assessed
+91,4,session_token,On logout the user's session token is invalidated immediately server-side.,as assessed
+91,5,crypto_transport,Stored chat history is encrypted at rest.,as assessed
+91,6,data_protection,Only the user's own messages are analyzed when building that user's AI Friend style model.,as assessed
+92,1,rate_limiting_abuse,The server verifies the challenge token on every registration request before any account is created.,as assessed
+92,2,rate_limiting_abuse,"Registration requests with a missing, forged, invalid, or expired challenge token are rejected with an error and no account is created.",as assessed
+92,3,session_token,Challenge tokens are single-use or time-limited so a previously used token cannot be replayed.,as assessed
+92,4,rate_limiting_abuse,"If the challenge verification service is unavailable, registration fails closed with an error instead of proceeding without verification.",as assessed
+93,1,crypto_transport,"User passwords must be hashed with BCrypt before being stored, never stored in plaintext.",as assessed
+93,2,authorization,Update and delete operations on topics and responses must be denied when the authenticated user is not the owner of the resource.,as assessed
+93,3,authentication,Protected endpoints must validate the JWT token on each request and reject requests with missing or invalid tokens.,as assessed
+93,4,session_token,Expired JWT tokens must be rejected and require the user to re-authenticate.,as assessed
+93,5,input_validation,All incoming input must be validated and sanitized before processing.,as assessed
+93,6,audit_logging,Security events and errors must be logged without including sensitive information in logs or responses.,as assessed
+93,7,authorization,Authorization controls must be enforced on all resource access.,as assessed
+93,8,injection_output_encoding,All database operations must use parameterized queries to prevent SQL injection.,as assessed
+94,1,authentication,GET /api/v1/users rejects requests with a missing or invalid Bearer token with a 401 E_UNAUTHORIZED_ACCESS response.,as assessed
+94,2,authentication,GET /api/v1/users/:id rejects requests with a missing or invalid Bearer token with a 401 E_UNAUTHORIZED_ACCESS response.,as assessed
+94,3,authentication,GET /api/v1/users/active rejects requests with a missing or invalid Bearer token with a 401 E_UNAUTHORIZED_ACCESS response.,as assessed
+94,4,data_protection,User listing responses are serialized via UserTransformer so the password field is never included.,as assessed
+95,1,authentication,"Protected endpoints must validate the Cognito JWT (including expiry) on each request and return unauthorized/authentication errors for invalid, expired, or missing tokens.",as assessed
+95,2,input_validation,Create and update request payloads must be validated and rejected with validation errors when invalid.,as assessed
+95,3,data_protection,Internal server errors must return a generic message that does not expose sensitive information such as stack traces or internals.,as assessed
+95,4,other,The Docker image must be built with multi-stage builds to reduce the attack surface of the production image.,as assessed
+96,1,authorization,Uploaded activity files in Supabase Storage are protected by RLS policies so only the owning user can access them.,as assessed
+96,2,authorization,Activity list queries return only activities belonging to the requesting authenticated user.,as assessed
+96,3,authorization,Single activity retrieval verifies that the requesting user owns the activity before returning data.,as assessed
+96,4,authorization,Activity deletion verifies that the requesting user owns the activity before deleting it.,as assessed
+96,5,data_protection,"Unauthenticated guest uploads are processed in-memory only, with no database record created and no file stored.",as assessed
+97,1,input_validation,Grading scheme modifications are validated server-side so that component percentages sum to 100% before being saved.,as assessed
+97,2,audit_logging,"Each grading scheme change is recorded in an audit history with timestamp and the identity of the modifying user, and the history is retrievable.",as assessed
+97,3,audit_logging,Errors are logged to a persistent log for debugging and monitoring.,as assessed
+97,4,session_token,User sessions are terminated after 15 minutes of inactivity.,as assessed
+97,5,data_protection,Error responses to users are generic and do not expose technical details such as stack traces or internal errors.,as assessed
+98,1,authentication,Unauthenticated access to /home must immediately redirect to the Keycloak login page.,as assessed
+98,2,authorization,Authenticated users lacking the bank-customer role who access /home must be redirected to an Access Denied page.,as assessed
+98,3,session_token,"On refresh failure or server-side/administrative session termination, the app must clear local session state and redirect to login.",as assessed
+98,4,session_token,"After logout, the back button must not display cached dashboard pages and session invalidation must be verified.",as assessed
+98,5,authorization,A KeycloakAuthGuard-based route guard must protect /home and all dashboard routes so no unauthenticated access succeeds.,as assessed
+98,6,authentication,The OAuth2 Authorization Code Flow must use PKCE.,as assessed
+98,7,authentication,Registration must require email verification via an activation link before the account can log in.,as assessed
+98,8,authorization,The backend must validate incoming JWT bearer tokens against the Keycloak realm via quarkus-oidc and enforce role-based access with @RolesAllowed.,as assessed
+99,1,crypto_transport,Passwords are hashed with the Argon2id algorithm before storage.,as assessed
+99,2,audit_logging,Failed login attempts with invalid credentials are rejected and logged.,as assessed
+99,3,session_token,"JWT tokens expire and require re-authentication, and an inactivity session timeout policy is enforced.",as assessed
+99,4,input_validation,Coupon input data is validated on create and update for security and integrity.,as assessed
+99,5,audit_logging,CRUD actions and security events are written to audit logs without exposing sensitive information.,as assessed
+99,6,authorization,Users lacking permissions are denied access to restricted operations.,as assessed
+99,7,crypto_transport,"All user input is validated and sanitized against injection, sensitive data is encrypted at rest, all communication uses HTTPS, and authentication uses secure session management.",as assessed
+99,8,rate_limiting_abuse,Rate limiting and blocking are applied when suspicious activity is detected.,as assessed
+100,1,authentication,The save conversation endpoint must authenticate the user session and return 401 for unauthenticated requests.,as assessed
+100,2,authentication,The load conversations endpoint must authenticate the user session and return 401 for unauthenticated requests.,as assessed
+100,3,authentication,The delete conversation endpoint must authenticate the user session and return 401 for unauthenticated requests.,as assessed
+100,4,authorization,The load endpoint must return only conversations belonging to the authenticated user.,as assessed
+100,5,authorization,The delete endpoint must verify conversation ownership by the authenticated user and return 403 when the conversation belongs to another user.,as assessed
+100,6,input_validation,The save endpoint must validate request data and return 400 for invalid input.,as assessed
+101,1,authentication,The /tts_elevenlabs endpoint returns an authentication error when the supplied api_key is invalid.,as assessed
+101,2,authentication,An invalid or expired ElevenLabs API key results in an authentication error response rather than a generic failure.,as assessed
+101,3,rate_limiting_abuse,"When ElevenLabs rate limits are exceeded, the system returns a rate limit error response.",as assessed
+101,4,audit_logging,ElevenLabs API errors are logged with their details.,as assessed
+101,5,authentication,The /voices/elevenlabs endpoint returns an authentication error when given an invalid API key.,as assessed
+101,6,input_validation,Stability and similarity_boost values outside 0.0-1.0 are rejected with a validation error stating the acceptable ranges.,as assessed
+101,7,authentication,The voice sample endpoint returns an authentication error when given an invalid API key.,as assessed
+102,1,authentication,"Validate the Response_Token embedded in an RSVP link to map it to the correct Recipient and Campaign, and reject invalid or unknown tokens with an error page.",as assessed
+102,2,authorization,Prevent a repeat click on a response link from overwriting an already recorded RSVP_Response for the same Campaign.,as assessed
+102,3,secrets_credentials,Generate each Response_Token with a cryptographically secure random generator providing at least 128 bits of entropy.,as assessed
+102,4,crypto_transport,Store only a hash of each Response_Token and never persist the raw token value.,as assessed
+102,5,session_token,Reject any resubmission of an already used Response_Token and do not record a second RSVP_Response.,as assessed
+102,6,session_token,Expire Response_Tokens unused 30 days after the Campaign send date and treat them as invalid afterwards.,as assessed
+103,1,authentication,Requests to CRUD endpoints without valid HTTP Basic credentials must be rejected.,as assessed
+103,2,authentication,All employee CRUD operations must be protected by HTTP Basic authentication.,as assessed
+103,3,authentication,HTTP Basic authentication must be enforced on every employee CRUD endpoint.,as assessed
+103,4,input_validation,"The system must enforce a maximum of 100 characters on nombre, direccion and telefono and reject create or update requests that exceed it.",as assessed
+103,5,input_validation,Create and update requests with empty required fields must be rejected by validation.,as assessed
+103,6,input_validation,Pagination parameters that are invalid or refer to a nonexistent page must be validated and handled safely.,as assessed
+104,1,authorization,Unauthenticated requests to protected routes are redirected to the login page.,as assessed
+104,2,authorization,Row-Level Security is enforced on the entries table so users can only access their own entries.,as assessed
+104,3,authorization,Entry fetch queries only return entries belonging to the authenticated user.,as assessed
+104,4,secrets_credentials,The Gemini API call is made server-side only so the API key is not exposed to the client.,as assessed
+104,5,authorization,RLS is enabled on the entries table with policies restricting read and write to the owning user's rows.,as assessed
+104,6,secrets_credentials,All sensitive keys are loaded from environment variables rather than hardcoded in source.,as assessed
+105,1,secrets_credentials,"The GitHub client secret and client ID are held only in server-side environment variables, the OAuth flow is initiated server-side, and neither value is ever sent to the browser.",as assessed
+105,2,session_token,The OAuth callback is handled server-side and the access token never appears in the URL.,as assessed
+105,3,session_token,"The OAuth access token is kept in memory only and never written to localStorage, cookies, or other persistent storage.",as assessed
+105,4,session_token,Sign-out clears the stored OAuth token from memory and returns the user to the unauthenticated state.,as assessed
+105,5,authorization,"Analysis requests from unauthenticated users are rejected, including after sign-out.",as assessed
+105,6,secrets_credentials,No shared server-side GITHUB_TOKEN is used or configured; requests use the user's own OAuth token.,as assessed
+105,7,session_token,"When the OAuth callback returns an error, no partial token is stored.",as assessed
+105,8,authentication,Direct navigation to the OAuth callback URL without an initiated flow is rejected and redirects to the sign-in prompt.,as assessed

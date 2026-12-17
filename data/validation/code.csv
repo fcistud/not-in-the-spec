@@ -1,0 +1,31 @@
+case,cluster,criterion,condition,author,haiku
+C01,16,3,D,Full,Full
+C02,102,4,R,Full,Full
+C03,59,1,O,Full,Full
+C04,63,3,R,Full,Full
+C05,75,1,O,Full,Partial
+C06,84,4,O,Full,Partial
+C07,59,3,O,Full,Partial
+C08,84,1,D,Full,Full
+C09,7,1,D,No feature,Absent
+C10,79,3,R,Partial,Full
+C11,87,2,D,Full,Full
+C12,70,1,D,Full,Full
+C13,56,3,D,Partial,Partial
+C14,16,2,R,Full,Full
+C15,35,1,O,Full,Partial
+C16,76,3,O,Full,Full
+C17,86,4,D,Partial,Partial
+C18,71,2,R,Partial,Partial
+C19,5,1,R,No feature,No feature
+C20,97,4,R,Partial,Absent
+C21,54,1,R,Partial,Partial
+C22,80,3,R,Full,Full
+C23,51,1,O,Full,Full
+C24,26,1,O,Partial,Partial
+C25,99,8,D,Absent,Absent
+C26,87,1,O,Full,Full
+C27,102,6,R,Absent,Absent
+C28,37,4,O,Full,Full
+C29,98,2,D,Full,Full
+C30,61,4,D,Absent,Absent

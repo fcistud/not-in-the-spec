@@ -1,0 +1,21 @@
+{
+  "eligible_repositories": {
+    "caffeine": 13692,
+    "kiro": 11722,
+    "openspec": 7995,
+    "other_sdd": 4638,
+    "speckit": 9201
+  },
+  "candidates": 130,
+  "screen": {
+    "retained": 105,
+    "fraction": 15,
+    "no_marks": 6,
+    "error": 3,
+    "incoherent": 1
+  },
+  "recovered_sources": 7482,
+  "replay_size": 553,
+  "known_eligible": 552,
+  "possible_additional": 7
+}
