@@ -11,7 +11,7 @@ Replication package for a study of security requirements in spec-driven developm
 | [`data/specifications`](data/specifications) | Labels and features for the 7,500 sampled specifications (RQ1) |
 | [`data/ablation`](data/ablation) | The 105 tasks, 353 criteria, 1,260 primary and 95 repeat generations, and both judges' ratings (RQ2) |
 | [`data/validation`](data/validation) | Two raters' labels for 200 specifications, one author's ratings of 30 implementations, and a 150-specification relabelling run |
-| [`data/repository`](data/repository) | Warning counts for 4,339 pull requests and the archived linked-file estimates (RQ3) |
+| [`data/repository`](data/repository) | Warning counts for 4,339 pull requests and the linked-file estimates (RQ3) |
 | [`analysis`](analysis) | Scripts that recompute every table from the data above |
 | [`experiment`](experiment) | The prompts and the runner used for marking, generation and judging |
 | [`docs`](docs) | A [guide to the data and methods](docs/methods.md), the [analysis plan](docs/analysis-plan.md) and the paper's [technical supplement](docs/supplement.pdf) |

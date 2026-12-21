@@ -1,4 +1,4 @@
-"""Reproduce the study tables from the archived observations, without any model calls."""
+"""Reproduce the study tables from the data files, without any model calls."""
 
 import argparse
 import json
@@ -16,7 +16,7 @@ def results(fit=False):
     )
     report.update(specifications(fit))
     report["pull_requests"] = pull_requests(fit)
-    report["archived"] = json.loads((DATA / "repository/archived.json").read_bytes())
+    report["linked_files"] = json.loads((DATA / "repository/linked_files.json").read_bytes())
     return report
 
 

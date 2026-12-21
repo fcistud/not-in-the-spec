@@ -55,7 +55,7 @@ Twenty primary runs and one repeat produced no files. Judge agreement is compute
 
 ## Validation (Tables S9–S11)
 
-[`specifications.csv`](../data/validation/specifications.csv) pairs the two human raters' labels by document. The 200 documents are four groups of 50 that cross the model's security label with its authentication-or-payments label. Both raters skipped the same 28 non-English documents, whose decisions are blank. The 172 paired decisions include those a rater flagged as unsure. The comparisons between each rater and the model use the archived cross-tabulations in [`model_comparisons.json`](../data/validation/model_comparisons.json), with human decisions in rows and model decisions in columns. [`relabelled.csv`](../data/validation/relabelled.csv) holds the separate 150-document relabelling run that measures the model's agreement with itself.
+[`specifications.csv`](../data/validation/specifications.csv) pairs the two human raters' labels by document. The 200 documents are four groups of 50 that cross the model's security label with its authentication-or-payments label. Both raters skipped the same 28 non-English documents, whose decisions are blank. The 172 paired decisions include those a rater flagged as unsure. [`model_comparisons.json`](../data/validation/model_comparisons.json) holds each rater's agreement counts with the model's security label on the same 172 documents, human decisions in rows and model decisions in columns. [`relabelled.csv`](../data/validation/relabelled.csv) holds the separate 150-document relabelling run that measures the model's agreement with itself.
 
 [`code.csv`](../data/validation/code.csv) links one author's ratings to 30 criteria from 25 tasks. Five Haiku agent cases were drawn per condition and binary judge outcome with seed 20261214. The author saw the criterion and the generated files, with the condition and the judge's verdict hidden, in the original case order. The report also gives a population-weighted estimate with hypergeometric bounds.
 
@@ -65,11 +65,11 @@ Twenty primary runs and one repeat produced no files. Judge agreement is compute
 
 A warning is any Semgrep match on an added line; 534 of the 4,339 pull requests have one (12.3%). The collapsed outcome counts identical finding rows once.
 
-[`archived.json`](../data/repository/archived.json) records scan coverage, the rule families, the classifier's held-out AUC and the linked-file estimates. The scans used Semgrep CE 1.185.0 with 1,113 security rules at semgrep-rules revision a5ad1714. The Table S16 estimates and their confidence limits appear under `archived` in the JSON report.
+[`linked_files.json`](../data/repository/linked_files.json) records scan coverage, the rule families, the classifier's held-out AUC and the linked-file estimates. The scans used Semgrep CE 1.185.0 with 1,113 security rules at semgrep-rules revision a5ad1714. The Table S16 estimates and their confidence limits appear under `linked_files` in the JSON report.
 
 ## Running new model calls
 
-[`run.py`](../experiment/run.py) makes one marking, generation or judgement call with the archived prompts and the recorded model aliases. Outputs will differ from the archived ones, since the services change.
+[`run.py`](../experiment/run.py) makes one marking, generation or judgement call with the study's prompts and model aliases. Outputs will differ from the shared ones, since the services change.
 
 Run it only with a specification you are allowed to send to the service, with a configured Claude CLI, in an isolated environment. Each call can incur charges and sends its input to the service, and the agent's working directory alone does not isolate it.
 
