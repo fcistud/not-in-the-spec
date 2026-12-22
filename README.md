@@ -2,7 +2,11 @@
 
 **What Coding Agents Build Without Security Requirements**
 
-Replication package for a study of security requirements in spec-driven development, built on [SpecMine v1.0](https://doi.org/10.5281/zenodo.22102780). The study asks how often agent specifications state security requirements (RQ1), what a coding agent still builds when those requirements are deleted and whether a generic security reminder can replace them (RQ2), and whether stating security goes with fewer static-analysis warnings in linked repository code (RQ3).
+This is the replication package for a study of security requirements in spec-driven development, built on [SpecMine v1.0](https://doi.org/10.5281/zenodo.22102780). The study asks three questions:
+
+- **RQ1:** How often do agent specifications state security requirements, and which features do they leave without a protective constraint?
+- **RQ2:** When stated security requirements are deleted, how many of them does a coding agent still implement, and can a generic security reminder replace them?
+- **RQ3:** Do we find fewer static-analysis warnings in repository code linked to specifications that state security?
 
 ## Contents
 
@@ -10,15 +14,15 @@ Replication package for a study of security requirements in spec-driven developm
 | --- | --- |
 | [`data/specifications`](data/specifications) | Labels and features for the 7,500 sampled specifications (RQ1) |
 | [`data/ablation`](data/ablation) | The 105 tasks, 353 criteria, 1,260 primary and 95 repeat generations, and both judges' ratings (RQ2) |
-| [`data/validation`](data/validation) | Two raters' labels for 200 specifications, one author's ratings of 30 implementations, and a 150-specification relabelling run |
+| [`data/validation`](data/validation) | Two raters' labels for 200 specifications, one author's ratings of 30 criteria, and a relabelling run on 150 specifications |
 | [`data/repository`](data/repository) | Warning counts for 4,339 pull requests and the linked-file estimates (RQ3) |
-| [`analysis`](analysis) | Scripts that recompute every table from the data above |
+| [`analysis`](analysis) | Scripts that produce every table from the data above |
 | [`experiment`](experiment) | The prompts and the runner used for marking, generation and judging |
 | [`docs`](docs) | A [guide to the data and methods](docs/methods.md), the [analysis plan](docs/analysis-plan.md) and the paper's [technical supplement](docs/supplement.pdf) |
 
 ## Reproduce the results
 
-Python 3.12 or later, from the repository root:
+You need Python 3.12 or later. From the repository root:
 
 ```sh
 python -m pip install -r requirements.txt
@@ -27,7 +31,14 @@ python reproduce.py --fit --json > results.json
 python -m unittest discover -s tests
 ```
 
-Everything runs offline and calls no model. The first command checks the data files and prints the main results. The second also refits the logistic and Poisson regressions and writes the full report. The tests take about ten seconds.
+`reproduce.py` checks the data files and prints the main results. With `--fit` it also refits the logistic regression (RQ1) and the pull-request Poisson models (RQ3), and `--json` writes the full report. Everything runs offline and calls no model, and the tests take about ten seconds.
+
+The printed results should include these two lines, one per judge. O, D and R are the original, deleted and reminder versions.
+
+```
+Pooled (haiku) O / D / R: 79.7% / 52.5% / 61.1%. O-R: 18.6 [13.4, 23.6]. Recovered: 140/441
+Pooled (opus) O / D / R: 89.2% / 60.7% / 67.8%. O-R: 21.4 [15.0, 27.5]. Recovered: 127/441
+```
 
 ## Generated code
 
@@ -37,7 +48,11 @@ The archives in [`data/ablation/outputs`](data/ablation/outputs) hold the files 
 python -m analysis.records 16 opus_agent D
 ```
 
-Treat the generated code as untrusted and do not run it. The judges rated the original captures; the shared copies mask contact details, hostnames and one module prefix in 78 runs, listed in [`data/ablation/masking.csv`](data/ablation/masking.csv).
+Treat the generated code as untrusted and do not run it. In 78 runs, the shared copies mask contact details, hostnames and one module prefix. The judges saw the unmasked files, and [`data/ablation/masking.csv`](data/ablation/masking.csv) lists every change.
+
+## Use of AI
+
+AI tools (Anthropic Claude and OpenAI ChatGPT) helped write the analysis code and this documentation. The authors verified all code and results. Claude models are also part of the method, as labellers, generators and judges.
 
 ## License
 
