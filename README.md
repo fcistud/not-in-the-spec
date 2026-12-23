@@ -42,7 +42,7 @@ Pooled (opus) O / D / R: 89.2% / 60.7% / 67.8%. O-R: 21.4 [15.0, 27.5]. Recovere
 
 ## Generated code
 
-The archives in [`data/ablation/outputs`](data/ablation/outputs) hold the files each generator wrote. To print one output without writing its files to disk:
+The archives in [`data/ablation/outputs`](data/ablation/outputs) hold the generated files that the judges rated. To print one output without writing its files to disk:
 
 ```sh
 python -m analysis.records 16 opus_agent D
